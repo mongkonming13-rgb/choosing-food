@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMST Food Selector</title>
+    <style>
+        :root { --primary: #7b2cbf; --secondary: #ff9100; --bg: #f8f9fa; }
+        body { font-family: 'Kanit', sans-serif; background-color: var(--bg); margin: 0; padding: 20px; text-align: center; }
+        .container { max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: var(--primary); }
+        .menu-btn { width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 10px; background: var(--primary); color: white; font-size: 18px; cursor: pointer; transition: 0.3s; }
+        .menu-btn:hover { opacity: 0.8; }
+        .section { display: none; margin-top: 20px; text-align: left; }
+        .restaurant-card { border-left: 5px solid var(--secondary); padding: 10px; margin-bottom: 10px; background: #fff3e0; border-radius: 5px; }
+        .selection-box { background: #f0f0f0; padding: 15px; border-radius: 10px; margin-bottom: 10px; }
+        select { width: 100%; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .result { font-size: 22px; font-weight: bold; color: #d00000; margin-top: 20px; padding: 15px; border: 2px dashed #d00000; border-radius: 10px; }
+        .back-btn { background: #6c757d; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🍴 เมนูเที่ยงนี้กินอะไรดี?</h1>
+    <p>คณะเทคนิคการแพทย์</p>
+
+    <div id="home">
+        <button class="menu-btn" onclick="showSection('restaurants')">1. เลือกร้านอาหาร</button>
+        <button class="menu-btn" onclick="showSection('helper')">2. ระบบช่วยเลือกเมนู</button>
+    </div>
+
+    <div id="restaurants" class="section">
+        <h3>📍 ร้านอาหารในคณะ</h3>
+        <div class="restaurant-card"><strong>1. ร้านเฮียปิง ข้าวราดแกง</strong><br>📞 098-191-2199</div>
+        <div class="restaurant-card"><strong>2. ครัวไชโย</strong><br>📞 084-204-5865, 089-843-4470</div>
+        <div class="restaurant-card"><strong>3. ครัวคุณอ้อ</strong><br>🍜 ก๋วยเตี๋ยว</div>
+        <div class="restaurant-card"><strong>4. ครัวพอใจ แกงปักษ์ใต้</strong><br>📞 084-850-8152, 089-600-83505</div>
+        <button class="menu-btn back-btn" onclick="showSection('home')">ย้อนกลับ</button>
+    </div>
+
+    <div id="helper" class="section">
+        <h3>🧠 ระบบช่วยตัดสินใจ</h3>
+        
+        <div id="step1">
+            <p>เลือกประเภทอาหาร:</p>
+            <button class="menu-btn" style="background:#4361ee" onclick="startFlow('rice')">หมวดเมนูข้าว</button>
+            <button class="menu-btn" style="background:#4cc9f0" onclick="startFlow('noodle')">หมวดเมนูเส้น</button>
+        </div>
+
+        <div id="rice-options" style="display:none;">
+            <label>เลือกเนื้อสัตว์/ประเภท:</label>
+            <select id="meat-select" onchange="updateRiceSub()">
+                <option value="">-- เลือก --</option>
+                <option value="หมูกรอบ">หมูกรอบ</option>
+                <option value="หมู">หมู (สด/สับ)</option>
+                <option value="ไก่">ไก่</option>
+                <option value="ทะเล">ทะเล</option>
+                <option value="ไข่">เมนูไข่ราดข้าว</option>
+            </select>
+            
+            <div id="rice-sub-div" style="display:none;">
+                <label>เลือกวิธีการปรุง:</label>
+                <select id="cook-select"></select>
+            </div>
+            <button class="menu-btn" onclick="randomRice()">สุ่มเมนูเลย!</button>
+        </div>
+
+        <div id="noodle-options" style="display:none;">
+            <label>1. เลือกเส้น:</label>
+            <select id="noodle-type">
+                <option>มาม่า</option><option>วุ้นเส้น</option><option>เส้นหมี่ขาว</option>
+                <option>บะหมี่</option><option>เส้นเล็ก</option><option>เส้นใหญ่</option>
+            </select>
+            <label>2. เลือกรูปแบบ:</label>
+            <select id="noodle-style">
+                <option value="แห้ง">แห้ง</option>
+                <option value="น้ำใส">น้ำ (น้ำใส)</option>
+                <option value="ต้มยำ">น้ำ (ต้มยำ)</option>
+            </select>
+            <button class="menu-btn" onclick="randomNoodle()">สุ่มเมนูเลย!</button>
+        </div>
+
+        <div id="final-result" class="result" style="display:none;"></div>
+        <button class="menu-btn back-btn" onclick="location.reload()">เริ่มใหม่</button>
+    </div>
+</div>
+
+<script>
+    function showSection(id) {
+        document.getElementById('home').style.display = 'none';
+        document.getElementById('restaurants').style.display = 'none';
+        document.getElementById('helper').style.display = 'none';
+        document.getElementById(id).style.display = 'block';
+    }
+
+    function startFlow(type) {
+        document.getElementById('step1').style.display = 'none';
+        if(type === 'rice') document.getElementById('rice-options').style.display = 'block';
+        else document.getElementById('noodle-options').style.display = 'block';
+    }
+
+    const riceData = {
+        'หมูกรอบ': ['คะน้าหมูกรอบ', 'กะเพราหมูกรอบ', 'พริกแกงหมูกรอบ', 'ผัดผงกะหรี่หมูกรอบ', 'ผัดผักรวมหมูกรอบ'],
+        'หมู': {
+            'ผัด': ['กะเพราหมู', 'ผัดพริกแกงหมู', 'ผัดน้ำมันหอยหมู', 'หมูผัดฉ่า', 'หมูชิ้นผัดพริกเผา','หมูผัดแกงเขียวหวาน', 'ผัดเปรี้ยวหวานหมู', 'ผัดผักรวมหมู', 'ผัดพริกเกลือหมู', 'ข้าวผัดหมู'],
+            'ต้ม': ['แกงจืดเต้าหู้หมูสับ', 'ข้าวหมูแดง'],
+            'ทอด': ['หมูทอดกระเทียม']
+        },
+        'ไก่': {
+            'ผัด': ['กะเพราไก่', 'ผัดพริกแกงไก่', 'ผัดน้ำมันหอยไก่', 'ผัดผงกะหรี่ไก่', 'ไก่ผัดพริกเผา', 'ไก่ผัดแกงเขียวหวาน', 'ผัดเปรี้ยวหวานไก่', 'ผัดผักรวมไก่', 'ไก่ผัดพริกเกลือ', 'ข้าวผัดไก่'],
+            'ต้ม': ['ต้มยำไก่', 'ข้าวมันไก่'],
+            'ทอด': ['ไก่ทอดกระเทียม', 'ข้าวมันไก่ทอด']
+        },
+        'ทะเล': {
+            'ทอด': ['ทะเลทอดกระเทียม'],
+            'ผัด': ['กะเพราทะเล', 'พริกแกงทะเล', 'ผัดผงกะหรี่ทะเล', 'ทะเลผัดฉ่า', 'ทะเลผัดพริกเผา', 'ทะเลผัดพริกเกลือ', 'ข้าวผัดทะเล']
+        },
+        'ไข่': {
+            'หมูสับ': ['ไข่เจียวหมูสับ'],
+            'กุ้ง': ['ไข่ข้นกุ้ง', 'ไข่เจียวกุ้ง'],
+            'หมึก': ['ไข่ข้นปลาหมึก', 'ไข่เจียวปลาหมึก']
+        }
+    };
+
+    function updateRiceSub() {
+        const meat = document.getElementById('meat-select').value;
+        const subDiv = document.getElementById('rice-sub-div');
+        const cookSelect = document.getElementById('cook-select');
+        cookSelect.innerHTML = '';
+        
+        if(meat === 'หมูกรอบ') {
+            subDiv.style.display = 'none';
+        } else if(riceData[meat]) {
+            subDiv.style.display = 'block';
+            Object.keys(riceData[meat]).forEach(k => {
+                let opt = document.createElement('option');
+                opt.value = k; opt.innerText = k;
+                cookSelect.appendChild(opt);
+            });
+        }
+    }
+
+    function randomRice() {
+        const meat = document.getElementById('meat-select').value;
+        const cook = document.getElementById('cook-select').value;
+        let pool = [];
+        
+        if(meat === 'หมูกรอบ') pool = riceData[meat];
+        else pool = riceData[meat][cook];
+
+        const res = pool[Math.floor(Math.random() * pool.length)];
+        showResult("เมนูที่แนะนำคือ: " + res);
+    }
+
+    function randomNoodle() {
+        const n = document.getElementById('noodle-type').value;
+        const s = document.getElementById('noodle-style').value;
+        showResult(`เมนูที่แนะนำคือ: ${n}${s}`);
+    }
+
+    function showResult(text) {
+        const resDiv = document.getElementById('final-result');
+        resDiv.innerText = text;
+        resDiv.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
